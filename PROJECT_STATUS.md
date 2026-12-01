@@ -31,10 +31,10 @@ Last updated: 2026-12-01. State: **foundation + Button system only.** Everything
 
 ## Verified (actually run)
 
-- `pnpm typecheck`: pass
-- `pnpm check`: pass
-- `pnpm test`: 8/8 pass
-- `pnpm build`: pass
+- `bun run typecheck`: pass
+- `bun run check`: pass
+- `bun run test`: 8/8 pass
+- `bun run build`: pass
 - Dev server: `/` and `/docs/button` return 200 with SSR'd buttons
 
 ## Not verified

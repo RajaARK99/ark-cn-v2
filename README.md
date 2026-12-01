@@ -5,12 +5,12 @@ A locally owned component library built on [Ark UI](https://ark-ui.com), Tailwin
 ## Run
 
 ```bash
-pnpm install
-pnpm dev        # http://localhost:3000
-pnpm typecheck
-pnpm check      # biome
-pnpm test
-pnpm build
+bun install
+bun run dev        # http://localhost:3000
+bun run typecheck
+bun run check      # biome
+bun run test
+bun run build
 ```
 
 ## Conventions

@@ -2,10 +2,10 @@
 
 Component library + docs site. TanStack Start, React 19, TypeScript (strict), Ark UI, Tailwind CSS v4, Lucide. Styling follows COSS UI (skill in `.agents/skills/coss`, source of truth for tokens and button look). Full brief: `~/Downloads/ark-ui-component-library-agent-prompt.md`. Progress: `PROJECT_STATUS.md`.
 
-## Commands (pnpm)
+## Commands (bun)
 
-- `pnpm dev` (port 3000), `pnpm build`, `pnpm preview`
-- `pnpm typecheck`, `pnpm check` (biome lint+format check), `pnpm format`, `pnpm test`
+- `bun run dev` (port 3000), `bun run build`, `bun run preview`
+- `bun run typecheck`, `bun run check` (biome lint+format check), `bun run format`, `bun run test`
 - Run typecheck, check, test and build before claiming done.
 
 ## Rules
