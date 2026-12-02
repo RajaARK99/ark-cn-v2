@@ -12,7 +12,7 @@
     "format": "biome format --write .",
     "check": "biome check .",
     "test": "vitest run",
-    "docs:nav": "bun scripts/gen-docs-nav.ts"
+    "docs:nav": "bun scripts/gen-docs-nav.ts && biome format --write src/components/docs/nav-sections.ts"
   },
   "dependencies": {
     "@ark-ui/react": "^5.40.1",
