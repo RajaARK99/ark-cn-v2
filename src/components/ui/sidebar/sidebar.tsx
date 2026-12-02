@@ -450,7 +450,7 @@ export function SidebarRail({
     <button
       aria-label={ariaLabel}
       className={cn(
-        "absolute inset-y-0 end-0 z-10 hidden w-2 cursor-pointer outline-none transition-colors hover:bg-sidebar-border focus-visible:bg-sidebar-ring sm:block group-data-[side=end]/sidebar:start-0 group-data-[side=end]/sidebar:end-auto",
+        "absolute inset-y-0 end-0 z-10 hidden w-1 cursor-w-resize outline-none transition-colors hover:bg-sidebar-border focus-visible:bg-sidebar-ring sm:block group-data-[side=end]/sidebar:start-0 group-data-[side=end]/sidebar:end-auto",
         className,
       )}
       data-slot="sidebar-rail"
