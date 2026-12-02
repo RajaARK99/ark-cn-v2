@@ -317,6 +317,135 @@ function DataDocs() {
           <TimelineItem status="upcoming" title="Delivered" />
         </Timeline>
       </Example>
+
+      <Example
+        id="timeline-horizontal"
+        note="orientation='horizontal' for a short sequence. It follows the reading direction in RTL."
+        title="Timeline: horizontal"
+      >
+        <Timeline orientation="horizontal">
+          <TimelineItem description="Details" title="Account" />
+          <TimelineItem description="Pick a plan" title="Plan" />
+          <TimelineItem
+            description="Add a card"
+            status="current"
+            title="Payment"
+          />
+          <TimelineItem
+            description="Review and confirm"
+            status="upcoming"
+            title="Done"
+          />
+        </Timeline>
+      </Example>
+
+      <Example
+        id="timeline-error"
+        note="status='error' marks a failed step."
+        title="Timeline: failed step"
+      >
+        <Timeline className="max-w-md">
+          <TimelineItem
+            description="Commit 4f2a9c1 pushed to main."
+            time="10:02"
+            title="Pushed"
+          />
+          <TimelineItem
+            description="Build finished in 41 s."
+            time="10:03"
+            title="Build"
+          />
+          <TimelineItem
+            description="2 tests failed in checkout.test.ts."
+            status="error"
+            time="10:05"
+            title="Tests"
+          />
+          <TimelineItem status="upcoming" title="Deploy" />
+        </Timeline>
+      </Example>
+
+      <Example
+        id="timeline-activity"
+        note="Children render under the description: avatars, quotes, attachments or actions."
+        title="Timeline: activity feed"
+      >
+        <Timeline className="max-w-lg">
+          <TimelineItem
+            description="Ada Lovelace opened this issue."
+            icon={
+              <Avatar className="size-6">
+                <AvatarFallback>AL</AvatarFallback>
+              </Avatar>
+            }
+            time="2 days ago"
+            title="Issue opened"
+          >
+            <blockquote className="rounded-md border bg-muted/40 p-3 text-sm">
+              The export button does nothing on Safari 17.
+            </blockquote>
+          </TimelineItem>
+          <TimelineItem
+            description="Grace Hopper added the labels."
+            time="1 day ago"
+            title="Labelled"
+          >
+            <div className="flex gap-1.5">
+              <Tag>bug</Tag>
+              <Tag>safari</Tag>
+            </div>
+          </TimelineItem>
+          <TimelineItem
+            description="Linked pull request #128."
+            status="current"
+            time="Today"
+            title="Fix in review"
+          />
+        </Timeline>
+      </Example>
+
+      <Example
+        id="timeline-icons"
+        note="Any icon can be the marker. Mix statuses to show progress."
+        title="Timeline: custom icons"
+      >
+        <Timeline className="max-w-md">
+          <TimelineItem
+            icon={<DollarSignIcon aria-hidden="true" />}
+            time="Jan 3"
+            title="Invoice sent"
+          />
+          <TimelineItem
+            icon={<UsersIcon aria-hidden="true" />}
+            time="Jan 9"
+            title="Reviewed by finance"
+          />
+          <TimelineItem
+            icon={<DollarSignIcon aria-hidden="true" />}
+            status="current"
+            time="Jan 15"
+            title="Payment pending"
+          />
+          <TimelineItem
+            icon={<PackageCheckIcon aria-hidden="true" />}
+            status="upcoming"
+            title="Closed"
+          />
+        </Timeline>
+      </Example>
+
+      <Example
+        id="timeline-compact"
+        note="No time, no description: a plain checklist-style history. Spacing comes from className."
+        title="Timeline: compact"
+      >
+        <Timeline className="max-w-xs [&>li]:pb-3">
+          <TimelineItem title="Draft created" />
+          <TimelineItem title="Sent for approval" />
+          <TimelineItem status="current" title="Waiting for legal" />
+          <TimelineItem status="upcoming" title="Published" />
+        </Timeline>
+      </Example>
     </main>
   );
 }

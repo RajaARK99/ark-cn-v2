@@ -50,4 +50,41 @@ describe("Timeline", () => {
     );
     expect(screen.getByText("Left the warehouse")).toBeInTheDocument();
   });
+
+  it("supports a horizontal orientation", () => {
+    render(
+      <Timeline orientation="horizontal">
+        <TimelineItem title="A" />
+        <TimelineItem title="B" />
+      </Timeline>,
+    );
+    expect(screen.getByRole("list")).toHaveAttribute(
+      "data-orientation",
+      "horizontal",
+    );
+  });
+
+  it("marks an error step with a cross", () => {
+    render(
+      <Timeline>
+        <TimelineItem status="error" title="Tests" />
+      </Timeline>,
+    );
+    const item = screen.getByRole("listitem");
+    expect(item).toHaveAttribute("data-status", "error");
+    expect(
+      item.querySelector("[data-slot=timeline-marker] svg"),
+    ).not.toBeNull();
+  });
+
+  it("renders children under the description", () => {
+    render(
+      <Timeline>
+        <TimelineItem title="Opened">
+          <button type="button">Reply</button>
+        </TimelineItem>
+      </Timeline>,
+    );
+    expect(screen.getByRole("button", { name: "Reply" })).toBeInTheDocument();
+  });
 });

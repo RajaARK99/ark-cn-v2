@@ -353,6 +353,26 @@ export const navSections: Record<string, { id: string; title: string }[]> = {
       id: "timeline",
       title: "Timeline",
     },
+    {
+      id: "timeline-horizontal",
+      title: "Timeline: horizontal",
+    },
+    {
+      id: "timeline-error",
+      title: "Timeline: failed step",
+    },
+    {
+      id: "timeline-activity",
+      title: "Timeline: activity feed",
+    },
+    {
+      id: "timeline-icons",
+      title: "Timeline: custom icons",
+    },
+    {
+      id: "timeline-compact",
+      title: "Timeline: compact",
+    },
   ],
   dates: [
     {

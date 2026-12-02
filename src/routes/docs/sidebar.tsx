@@ -41,6 +41,7 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -312,12 +313,14 @@ function AccountSidebar() {
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuLabel>Teams</DropdownMenuLabel>
-                {["Acme Inc", "Globex", "Initech"].map((name) => (
-                  <DropdownMenuItem key={name} value={name}>
-                    {name}
-                  </DropdownMenuItem>
-                ))}
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Teams</DropdownMenuLabel>
+                  {["Acme Inc", "Globex", "Initech"].map((name) => (
+                    <DropdownMenuItem key={name} value={name}>
+                      {name}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem value="add">
                   <PlusIcon aria-hidden="true" />
