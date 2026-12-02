@@ -51,8 +51,31 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
   --animate-skeleton: skeleton 2s -1s infinite linear;
   --animate-caret-blink: 1s ease-out infinite caret-blink;
+  --animate-accordion-down: accordion-down 200ms ease-out;
+  --animate-accordion-up: accordion-up 150ms ease-in forwards;
+  --animate-progress-indeterminate: progress-indeterminate 1.4s ease-in-out
+    infinite;
+  --animate-accordion-open-x: accordion-open-x 200ms ease-out;
+  --animate-accordion-close-x: accordion-close-x 150ms ease-in forwards;
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-fade-out: fade-out 120ms ease-in forwards;
+  --animate-pop-in: pop-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-out: pop-out 120ms ease-in forwards;
+  --animate-slide-in-from-left: slide-in-from-left 250ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-out-to-left: slide-out-to-left 180ms ease-in forwards;
+  --animate-slide-in-from-right: slide-in-from-right 250ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-out-to-right: slide-out-to-right 180ms ease-in forwards;
+  --animate-slide-in-from-top: slide-in-from-top 250ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-out-to-top: slide-out-to-top 180ms ease-in forwards;
+  --animate-slide-in-from-bottom: slide-in-from-bottom 250ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-out-to-bottom: slide-out-to-bottom 180ms ease-in forwards;
   --animate-toast-success-odd: toast-success-odd 0.32s
     cubic-bezier(0.5, 1, 0.89, 1);
   --animate-toast-success-even: toast-success-even 0.32s
@@ -60,6 +83,108 @@
   --animate-toast-error-odd: toast-error-odd 0.28s cubic-bezier(0.5, 1, 0.89, 1);
   --animate-toast-error-even: toast-error-even 0.28s
     cubic-bezier(0.5, 1, 0.89, 1);
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes accordion-open-x {
+    from {
+      width: 0;
+    }
+    to {
+      width: var(--width);
+    }
+  }
+  @keyframes accordion-close-x {
+    from {
+      width: var(--width);
+    }
+    to {
+      width: 0;
+    }
+  }
+  @keyframes progress-indeterminate {
+    0% {
+      translate: -100% 0;
+    }
+    100% {
+      translate: 250% 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes slide-in-from-left {
+    from {
+      translate: -100% 0;
+    }
+  }
+  @keyframes slide-out-to-left {
+    to {
+      translate: -100% 0;
+    }
+  }
+  @keyframes slide-in-from-right {
+    from {
+      translate: 100% 0;
+    }
+  }
+  @keyframes slide-out-to-right {
+    to {
+      translate: 100% 0;
+    }
+  }
+  @keyframes slide-in-from-top {
+    from {
+      translate: 0 -100%;
+    }
+  }
+  @keyframes slide-out-to-top {
+    to {
+      translate: 0 -100%;
+    }
+  }
+  @keyframes slide-in-from-bottom {
+    from {
+      translate: 0 100%;
+    }
+  }
+  @keyframes slide-out-to-bottom {
+    to {
+      translate: 0 100%;
+    }
+  }
   @keyframes skeleton {
     to {
       background-position: -200% 0;
@@ -145,7 +270,24 @@
     .animate-toast-success-odd,
     .animate-toast-success-even,
     .animate-toast-error-odd,
-    .animate-toast-error-even
+    .animate-toast-error-even,
+    .animate-accordion-down,
+    .animate-accordion-up,
+    .animate-progress-indeterminate,
+    .animate-accordion-open-x,
+    .animate-accordion-close-x,
+    .animate-fade-in,
+    .animate-fade-out,
+    .animate-pop-in,
+    .animate-pop-out,
+    .animate-slide-in-from-left,
+    .animate-slide-out-to-left,
+    .animate-slide-in-from-right,
+    .animate-slide-out-to-right,
+    .animate-slide-in-from-top,
+    .animate-slide-out-to-top,
+    .animate-slide-in-from-bottom,
+    .animate-slide-out-to-bottom
   ) {
     animation: none;
   }
@@ -271,6 +413,14 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  /* Tailwind v4 preflight sets buttons to cursor: default; restore the pointer on enabled controls. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
   }
 
   html {

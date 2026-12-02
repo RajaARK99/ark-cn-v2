@@ -13,15 +13,9 @@ const variants = [
   "secondary",
   "outline",
   "ghost",
-  "soft",
-  "neutral",
   "destructive",
   "destructive-outline",
-  "success",
-  "warning",
-  "info",
   "link",
-  "inverted",
 ] as const satisfies readonly NonNullable<ButtonProps["variant"]>[];
 
 const sizes = [
@@ -45,7 +39,7 @@ function ButtonDocs() {
 </Button>`;
 
   return (
-    <main className="container py-10">
+    <main className="p-10">
       <h1 className="text-3xl font-semibold tracking-tight">Button</h1>
       <p className="mt-2 text-muted-foreground">
         Triggers an action. Built on Ark UI's polymorphic factory, so it

@@ -7,6 +7,7 @@ import {
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PreferencesProvider } from "@/components/shared/preferences-provider";
+import { Toaster } from "@/components/ui/toast";
 import { preferencesScript } from "@/lib/preferences";
 import appCss from "@/styles/globals.css?url";
 
@@ -49,6 +50,7 @@ function RootComponent() {
       <PreferencesProvider>
         <SiteHeader />
         <Outlet />
+        <Toaster />
       </PreferencesProvider>
     </RootDocument>
   );

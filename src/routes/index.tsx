@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   return (
-    <main className="container py-16">
+    <main className="p-16">
       <h1 className="font-heading text-4xl font-semibold tracking-tight">
         ark-cn
       </h1>
