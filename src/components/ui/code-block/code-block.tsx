@@ -1,20 +1,22 @@
 import { Clipboard } from "@ark-ui/react/clipboard";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
+import { resolveLanguage, tokenClass, tokenizeLines } from "@/lib/highlight";
 import { cn } from "@/lib/utils";
 import { Button } from "../button";
 
 /**
  * Monospace code with a copy button. `code` is the text (also what gets copied).
  * `title` adds a header (file name), `showLineNumbers` numbers each line, and `wrap`
- * wraps long lines instead of scrolling. It does not highlight syntax; pass `children`
- * (already highlighted nodes) to render those instead of the plain text.
+ * wraps long lines instead of scrolling. With a `language` it colours the code using a small built-in
+ * tokenizer (`highlight={false}` turns it off); pass `children` to render your own nodes instead.
  */
 export function CodeBlock({
   code,
   title,
   language,
   showLineNumbers = false,
+  highlight = true,
   wrap = false,
   copyLabel = "Copy code",
   copiedLabel = "Copied",
@@ -27,12 +29,19 @@ export function CodeBlock({
   /** Shown as a small tag and set as `data-language`. */
   language?: string;
   showLineNumbers?: boolean;
+  /** Colour the code when `language` is ts, tsx, js, jsx, json, css, html or sh. Default true. */
+  highlight?: boolean;
   wrap?: boolean;
   copyLabel?: string;
   copiedLabel?: string;
   children?: ReactNode;
 }) {
-  const lines = code.replace(/\n$/, "").split("\n");
+  const text = code.replace(/\n$/, "");
+  const lang = highlight ? resolveLanguage(language) : null;
+  // With a known language each line is a list of coloured tokens; otherwise plain text.
+  const lines = lang
+    ? tokenizeLines(text, lang)
+    : text.split("\n").map((l) => [{ text: l, type: "plain" as const }]);
   return (
     <figure
       className={cn(
@@ -94,7 +103,15 @@ export function CodeBlock({
                     {i + 1}
                   </span>
                 )}
-                <span>{line || " "}</span>
+                <span>
+                  {line.length === 0
+                    ? " "
+                    : line.map((t, j) => (
+                        <span className={tokenClass[t.type]} key={j}>
+                          {t.text}
+                        </span>
+                      ))}
+                </span>
               </span>
             ))}
         </code>

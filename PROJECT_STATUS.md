@@ -45,13 +45,13 @@ Last updated: 2026-12-01. State: **foundation + Phases B, C, D, most of E (navig
 - [x] Sidebar (`SidebarProvider`, `Sidebar` with `collapsible="icon|offcanvas|none"` and `side`, groups, menu buttons with tooltips when collapsed, badges, sub-menus, trigger, Ctrl/Cmd+B, sheet on mobile) at `/docs/sidebar`. Toast placements: `toasterAt("top-start"|"top"|"top-end"|"bottom-start"|"bottom"|"bottom-end")`.
 - [x] Phase F (feedback): Alert (default / info / success / warning / error, icon, action), Toast (`toaster.success/error/info/warning/loading/create/promise/dismiss`, `<Toaster />` mounted in the root layout), Progress (linear: sizes, tones, indeterminate; `ProgressCircle`), Empty state (`Empty*`, `EmptyMedia` tones; used for loading / error / success / no-results states).
 - [x] Routes: `/`, `/docs/button`, `/docs/forms`, `/docs/display`, `/docs/controls`, `/docs/select`, `/docs/combobox`, `/docs/overlays`, `/docs/navigation`, `/docs/feedback`
-- [x] 716 tests across 102 files
+- [x] 735 tests across 104 files
 
 ## Verified (actually run)
 
 - `bun run typecheck`: pass
 - `bun run check`: pass
-- `bun run test`: 716/716 pass (vitest timeouts raised to 20s: overlay tests timed out under parallel load) (stable over 4 runs)
+- `bun run test`: 735/735 pass (vitest timeouts raised to 20s: overlay tests timed out under parallel load) (stable over 4 runs)
 - `bun run build`: pass
 - Dev server: `/docs/button`, `/docs/forms`, `/docs/display`, `/docs/controls` return 200 with SSR output.
 - Button verified in browser by the user (theme/direction combos). Loading spinner fixed: label is hidden with an `invisible` wrapper so the spinner keeps the variant's text colour.
@@ -123,3 +123,13 @@ Last updated: 2026-12-01. State: **foundation + Phases B, C, D, most of E (navig
 1. Browser-check light mode and RTL for Phases B-E, then commit.
 2. Docs shell: sidebar, search, mobile nav, reusable preview/code/API components; split `/docs/forms` and `/docs/display` into per-component pages.
 3. Phase C leftovers: form validation feedback / required / invalid / read-only state demos across controls. Then Sidebar (Phase E leftover), a Notification centre (Phase F leftover) and Phase G (data display: avatar, table, calendar, date picker, ...).
+
+## Docs shell, validation and polish (latest)
+
+- Docs shell: `/docs` layout route with a sidebar (our `Sidebar`; a sheet on phones), a per-page "examples" list under the active page, Ctrl/Cmd+K search over every page and example (`src/components/docs`), an overview page at `/docs`. Page and example lists come from `bun run docs:nav` (`scripts/gen-docs-nav.ts` reads every `<Example id title>` in `src/routes/docs`); `nav.ts` holds page groups. A test fails when a route file is not listed.
+- Shared `Example` helper in `src/components/docs/example.tsx` replaces the per-page copies.
+- Code block now highlights ts, tsx, js, jsx, json, css, html and sh with a built-in tokenizer (`src/lib/highlight.ts`, no dependency).
+- `/docs/validation`: every form control in default / required / invalid / disabled / read-only, plus a live validating form (errors on blur and on submit, summary, simulated server error).
+- Fixes found while checking: Splitter had no starting sizes so the keyboard could not resize until the first drag (now explicit equal sizes); FloatingPanel stage buttons are translatable through `labels`; header is compact on phones.
+- Checked in a real browser: light mode, RTL, 390px phone width (iframe), sidebar sheet, search with hash jump, carousel next, splitter keyboard + drag, tree keyboard, signature drawing.
+- Still open: automated accessibility audit, bundle-size review, per-component API tables on the docs pages.

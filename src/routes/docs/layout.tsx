@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Example } from "@/components/docs/example";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,28 +23,6 @@ import {
 export const Route = createFileRoute("/docs/layout")({
   component: LayoutDocs,
 });
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 /** A visible box so spacing is easy to see. */
 function Box({

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPinIcon, SearchIcon } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
+import { Example } from "@/components/docs/example";
 import { Autocomplete } from "@/components/ui/autocomplete";
 import { Combobox, type ComboboxItem } from "@/components/ui/combobox";
 import {
@@ -59,28 +60,6 @@ const cities: ComboboxItem[] = [
   { label: "Paris", value: "paris" },
   { label: "Tokyo", value: "tokyo" },
 ];
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3 flex max-w-sm flex-col gap-4">{children}</div>
-    </section>
-  );
-}
 
 function ComboboxDocs() {
   const [picked, setPicked] = useState<string[]>(["banana"]);

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type ReactNode, useRef } from "react";
+import { useRef } from "react";
+import { Example } from "@/components/docs/example";
 import {
   TableOfContents,
   type TocItem,
@@ -13,28 +14,6 @@ export const Route = createFileRoute("/docs/toc")({
 
 const filler =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10 scroll-mt-20">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 const flat: TocItem[] = [
   { depth: 2, label: "Introduction", value: "d-intro" },
@@ -74,7 +53,7 @@ function Demo({
     value: prefix ? `${prefix}-${i.value}` : i.value,
   }));
   return (
-    <div className="flex gap-8">
+    <div className="flex flex-col gap-4 md:flex-row md:gap-8">
       <div
         className={`${height} min-w-0 flex-1 overflow-y-auto rounded-lg border p-4`}
         ref={box}

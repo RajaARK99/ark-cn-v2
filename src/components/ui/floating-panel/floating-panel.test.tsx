@@ -95,3 +95,28 @@ describe("FloatingPanel stages", () => {
     expect(screen.queryByRole("button", { name: "Restore" })).toBeNull();
   });
 });
+
+describe("FloatingPanel labels", () => {
+  it("translates the window buttons", async () => {
+    render(
+      <FloatingPanel
+        defaultOpen
+        labels={{
+          close: "Fermer",
+          maximize: "Agrandir",
+          minimize: "Réduire",
+          restore: "Restaurer",
+        }}
+        title="Inspecteur"
+      >
+        Contenu
+      </FloatingPanel>,
+    );
+    await screen.findByText("Contenu");
+    expect(screen.getByRole("button", { name: "Réduire" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Agrandir" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fermer" })).toBeInTheDocument();
+  });
+});

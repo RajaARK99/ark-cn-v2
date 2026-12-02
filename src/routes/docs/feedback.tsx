@@ -6,7 +6,8 @@ import {
   SearchXIcon,
   XIcon,
 } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { Example } from "@/components/docs/example";
 import {
   Alert,
   AlertAction,
@@ -94,28 +95,6 @@ function NotificationDemo() {
 export const Route = createFileRoute("/docs/feedback")({
   component: FeedbackDocs,
 });
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 function FeedbackDocs() {
   const [value, setValue] = useState(35);

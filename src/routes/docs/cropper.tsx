@@ -8,7 +8,8 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from "lucide-react";
-import { type ReactNode, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { Example } from "@/components/docs/example";
 import { Button } from "@/components/ui/button";
 import { ImageCropper, useImageCropper } from "@/components/ui/image-cropper";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -16,28 +17,6 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 export const Route = createFileRoute("/docs/cropper")({
   component: CropperDocs,
 });
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 const sampleImage = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><defs><linearGradient id="s" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><rect width="960" height="540" fill="url(#s)"/><circle cx="720" cy="150" r="60" fill="#fff7ed"/><path d="M0 540V380l160-120 140 90 180-170 200 200 140-80 140 100v140z" fill="#4c1d95"/><path d="M0 540V430l200-80 180 70 200-90 180 90v140z" fill="#1e1b4b"/><text x="40" y="70" font-family="sans-serif" font-size="44" font-weight="700" fill="#fff">TOP LEFT</text><text x="620" y="510" font-family="sans-serif" font-size="44" font-weight="700" fill="#fff">BOTTOM RIGHT</text></svg>`,

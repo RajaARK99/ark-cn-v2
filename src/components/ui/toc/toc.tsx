@@ -67,7 +67,7 @@ export function TableOfContents({
       <ArkToc.Nav
         aria-label={typeof title === "string" ? title : "Table of contents"}
         className={cn(
-          "flex w-52 shrink-0 flex-col gap-2 self-start",
+          "flex w-full shrink-0 flex-col gap-2 self-start md:w-52",
           navClassName,
         )}
         data-slot="toc"

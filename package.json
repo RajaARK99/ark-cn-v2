@@ -11,7 +11,8 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs:nav": "bun scripts/gen-docs-nav.ts"
   },
   "dependencies": {
     "@ark-ui/react": "^5.40.1",

@@ -12,6 +12,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
+import { Example } from "@/components/docs/example";
 import { Button } from "@/components/ui/button";
 import {
   CircularSlider,
@@ -32,28 +33,6 @@ import { type TreeNode, TreeView } from "@/components/ui/tree-view";
 export const Route = createFileRoute("/docs/widgets")({
   component: WidgetsDocs,
 });
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 function Group({ title }: { title: string }) {
   return (

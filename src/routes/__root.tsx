@@ -5,6 +5,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { DocsSearchProvider } from "@/components/docs/search";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PreferencesProvider } from "@/components/shared/preferences-provider";
 import { Toaster } from "@/components/ui/toast";
@@ -48,9 +49,11 @@ function RootComponent() {
   return (
     <RootDocument>
       <PreferencesProvider>
-        <SiteHeader />
-        <Outlet />
-        <Toaster />
+        <DocsSearchProvider>
+          <SiteHeader />
+          <Outlet />
+          <Toaster />
+        </DocsSearchProvider>
       </PreferencesProvider>
     </RootDocument>
   );

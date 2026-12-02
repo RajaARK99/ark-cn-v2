@@ -16,6 +16,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { Example } from "@/components/docs/example";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   Breadcrumb,
@@ -73,28 +74,6 @@ import {
 export const Route = createFileRoute("/docs/sidebar")({
   component: SidebarDocs,
 });
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 /** Bounded box so a full-height sidebar fits inside the docs page. */
 function Frame({

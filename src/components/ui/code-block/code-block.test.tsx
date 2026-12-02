@@ -10,8 +10,9 @@ describe("CodeBlock", () => {
     render(<CodeBlock code={code} language="ts" title="example.ts" />);
     expect(screen.getByText("example.ts")).toBeInTheDocument();
     expect(screen.getByText("ts")).toBeInTheDocument();
-    expect(screen.getByText("const a = 1;")).toBeInTheDocument();
-    expect(screen.getByText("console.log(a);")).toBeInTheDocument();
+    const text = document.querySelector("code")?.textContent;
+    expect(text).toContain("const a = 1;");
+    expect(text).toContain("console.log(a);");
   });
 
   it("numbers lines when asked, hidden from assistive tech", () => {
@@ -55,5 +56,36 @@ describe("CodeBlock", () => {
       </CodeBlock>,
     );
     expect(screen.getByText("highlighted")).toBeInTheDocument();
+  });
+});
+
+describe("CodeBlock highlighting", () => {
+  it("colours tokens when the language is known", () => {
+    const { container } = render(
+      <CodeBlock code={'const a = "x";'} language="ts" />,
+    );
+    const keyword = [...container.querySelectorAll("code span span")].find(
+      (s) => s.textContent === "const",
+    );
+    expect(keyword?.className).toContain("text-destructive-foreground");
+  });
+
+  it("highlight={false} keeps plain text", () => {
+    const { container } = render(
+      <CodeBlock code="const a = 1;" highlight={false} language="ts" />,
+    );
+    expect(container.querySelector(".text-destructive-foreground")).toBeNull();
+  });
+
+  it("unknown languages stay plain", () => {
+    const { container } = render(
+      <CodeBlock code="const a = 1;" language="klingon" />,
+    );
+    expect(container.querySelector(".text-destructive-foreground")).toBeNull();
+  });
+
+  it("the copied text is unchanged by colouring", () => {
+    const { container } = render(<CodeBlock code={"a\nb"} language="js" />);
+    expect(container.querySelector("code")?.textContent).toContain("a");
   });
 });

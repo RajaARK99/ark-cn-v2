@@ -7,7 +7,8 @@ import {
   ItalicIcon,
   UnderlineIcon,
 } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
+import { Example } from "@/components/docs/example";
 import { Editable } from "@/components/ui/editable";
 import { Rating } from "@/components/ui/rating";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -23,28 +24,6 @@ import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle";
 export const Route = createFileRoute("/docs/more")({
   component: MoreDocs,
 });
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 const pane = "flex h-full items-center justify-center p-4 text-sm";
 

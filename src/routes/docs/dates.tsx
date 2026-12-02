@@ -1,6 +1,7 @@
 import { toZoned } from "@internationalized/date";
 import { createFileRoute } from "@tanstack/react-router";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
+import { Example } from "@/components/docs/example";
 import { Button } from "@/components/ui/button";
 import {
   Calendar,
@@ -18,28 +19,6 @@ import { Tag } from "@/components/ui/tag";
 export const Route = createFileRoute("/docs/dates")({
   component: DatesDocs,
 });
-
-function Example({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 className="text-lg font-medium" id={id}>
-        {title}
-      </h2>
-      {note && <p className="mt-1 text-muted-foreground text-sm">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
 
 function Value({ value }: { value: DateValue[] }) {
   return (

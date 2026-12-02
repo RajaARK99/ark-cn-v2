@@ -18,7 +18,7 @@ function Home() {
       </p>
       <div className="mt-6">
         <Button asChild>
-          <Link to="/docs/button">
+          <Link to="/docs">
             Button docs
             <ArrowRightIcon aria-hidden="true" className={mirrorInRtl} />
           </Link>

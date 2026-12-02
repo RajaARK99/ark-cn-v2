@@ -21,6 +21,8 @@ export function Splitter({
     >
       <ArkSplitter.Root
         className="flex size-full data-[orientation=vertical]:flex-col"
+        // Without explicit starting sizes the keyboard cannot move a divider until it has been dragged.
+        defaultSize={props.panels.map(() => 100 / props.panels.length)}
         {...props}
       />
     </div>

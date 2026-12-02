@@ -54,6 +54,12 @@ export function FloatingPanel({
     <ArkFloatingPanel.Root
       defaultSize={{ height: 260, width: 360 }}
       lazyMount
+      // Ark sets the stage buttons' accessible names from its translations, so translate there.
+      translations={{
+        maximize: text.maximize,
+        minimize: text.minimize,
+        restore: text.restore,
+      }}
       unmountOnExit
       {...props}
     >
