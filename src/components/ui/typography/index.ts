@@ -1,0 +1,15 @@
+export {
+  Blockquote,
+  H1,
+  H2,
+  H3,
+  H4,
+  InlineCode,
+  Large,
+  Lead,
+  List,
+  Muted,
+  P,
+  Prose,
+  Small,
+} from "./typography";

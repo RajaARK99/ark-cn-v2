@@ -10,7 +10,7 @@ export function SiteHeader() {
       <div className="flex h-14 items-center justify-between gap-4 px-5">
         <nav
           aria-label="Main"
-          className="flex items-center gap-4 text-sm font-medium"
+          className="flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap [scrollbar-width:none] text-sm font-medium"
         >
           <Link className="font-semibold" to="/">
             ark-cn
@@ -84,6 +84,76 @@ export function SiteHeader() {
             to="/docs/display"
           >
             Display
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/data"
+          >
+            Data
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/dates"
+          >
+            Dates
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/content"
+          >
+            Content
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/layout"
+          >
+            Layout
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/more"
+          >
+            More
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/carousel"
+          >
+            Carousel
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/widgets"
+          >
+            Widgets
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/tour"
+          >
+            Tour
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/cropper"
+          >
+            Cropper
+          </Link>
+          <Link
+            activeProps={{ className: "text-foreground" }}
+            className="text-muted-foreground"
+            to="/docs/toc"
+          >
+            Contents
           </Link>
         </nav>
         <div className="flex items-center gap-2">

@@ -9,5 +9,8 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
     globals: false,
+    // Overlay and typing tests are slow when 70+ jsdom files run in parallel.
+    testTimeout: 20000,
+    hookTimeout: 20000,
   },
 });

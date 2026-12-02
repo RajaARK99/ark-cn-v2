@@ -23,6 +23,10 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import {
+  NotificationCenter,
+  type NotificationItem,
+} from "@/components/ui/notification-center";
 import { Progress, ProgressCircle } from "@/components/ui/progress";
 import {
   type ToastPlacement,
@@ -30,6 +34,62 @@ import {
   toasterAt,
   toastPlacements,
 } from "@/components/ui/toast";
+
+const initialNotifications: NotificationItem[] = [
+  {
+    description: "Invoice #1042 is due on Friday.",
+    id: "1",
+    read: false,
+    time: "5 min ago",
+    title: "Payment due",
+  },
+  {
+    description: "Grace commented on your design.",
+    id: "2",
+    read: false,
+    time: "1 hour ago",
+    title: "New comment",
+  },
+  {
+    description: "Your report finished exporting.",
+    href: "#notifications",
+    id: "3",
+    read: true,
+    time: "Yesterday",
+    title: "Export ready",
+  },
+];
+
+function NotificationDemo() {
+  const [list, setList] = useState(initialNotifications);
+  return (
+    <div className="flex items-center gap-4">
+      <NotificationCenter
+        notifications={list}
+        onClear={() => setList([])}
+        onDismiss={(id) => setList((l) => l.filter((n) => n.id !== id))}
+        onMarkAllRead={() =>
+          setList((l) => l.map((n) => ({ ...n, read: true })))
+        }
+        onMarkRead={(id) =>
+          setList((l) => l.map((n) => (n.id === id ? { ...n, read: true } : n)))
+        }
+        onMarkUnread={(id) =>
+          setList((l) =>
+            l.map((n) => (n.id === id ? { ...n, read: false } : n)),
+          )
+        }
+      />
+      <Button
+        onClick={() => setList(initialNotifications)}
+        size="sm"
+        variant="outline"
+      >
+        Reset
+      </Button>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/docs/feedback")({
   component: FeedbackDocs,
@@ -379,6 +439,14 @@ function FeedbackDocs() {
           </Button>
         </div>
       </Example>
+      <Example
+        id="notifications"
+        note="A bell with an unread badge. Mark as read or unread, mark all, filter to unread, dismiss, clear."
+        title="Notification centre"
+      >
+        <NotificationDemo />
+      </Example>
+
       <Example
         id="toast-placement"
         note="One store per position: toasterAt(placement).success({ ... }). Start/end flip in RTL."

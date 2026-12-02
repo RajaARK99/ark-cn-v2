@@ -14,8 +14,10 @@ import {
 import { mirrorInRtl } from "@/lib/direction";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../button/icon-button";
+import { Input } from "../input";
 import { Separator } from "../separator";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../sheet";
+import { Skeleton } from "../skeleton";
 import { SimpleTooltip } from "../tooltip";
 
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -111,7 +113,10 @@ export function SidebarProvider({
   return (
     <SidebarContext.Provider value={value}>
       <div
-        className={cn("flex h-svh w-full bg-background", className)}
+        className={cn(
+          "flex h-svh w-full bg-background has-data-[variant=inset]:bg-sidebar",
+          className,
+        )}
         data-slot="sidebar-wrapper"
         {...props}
       >
@@ -127,6 +132,7 @@ export function SidebarProvider({
  */
 export function Sidebar({
   side = "start",
+  variant = "sidebar",
   collapsible = "icon",
   className,
   children,
@@ -134,6 +140,11 @@ export function Sidebar({
   ...props
 }: Omit<ComponentProps<"aside">, "aria-label"> & {
   side?: "start" | "end";
+  /**
+   * `sidebar` (default): flush panel with a border. `floating`: a rounded, shadowed card with a gap
+   * around it. `inset`: no border; the page (`SidebarInset`) floats as a rounded card beside it.
+   */
+  variant?: "sidebar" | "floating" | "inset";
   collapsible?: "icon" | "offcanvas" | "none";
   /** Accessible name; also the title of the mobile sheet. */
   label?: string;
@@ -169,13 +180,18 @@ export function Sidebar({
     <aside
       aria-label={label}
       className={cn(
-        "group/sidebar relative flex h-full w-64 shrink-0 flex-col overflow-hidden bg-sidebar text-sidebar-foreground transition-[width] duration-200 ease-out data-[collapsible=icon]:w-12 data-[collapsible=offcanvas]:w-0 data-[collapsible=offcanvas]:border-0 motion-reduce:transition-none",
-        side === "start" ? "border-e" : "order-last border-s",
+        "peer/sidebar group/sidebar relative flex h-full w-64 shrink-0 flex-col overflow-hidden bg-sidebar text-sidebar-foreground transition-[width] duration-200 ease-out data-[collapsible=icon]:w-12 data-[collapsible=offcanvas]:w-0 data-[collapsible=offcanvas]:border-0 motion-reduce:transition-none",
+        side === "end" && "order-last",
+        variant === "sidebar" && (side === "start" ? "border-e" : "border-s"),
+        variant === "floating" &&
+          "m-2 h-[calc(100%-1rem)] rounded-lg border shadow-sm data-[collapsible=icon]:w-12 data-[collapsible=offcanvas]:m-0",
+        variant === "inset" && "bg-transparent",
         className,
       )}
       data-collapsible={collapsed ? collapsible : ""}
       data-side={side}
       data-slot="sidebar"
+      data-variant={variant}
       data-state={collapsed ? "collapsed" : "expanded"}
       {...props}
     >
@@ -188,7 +204,12 @@ export function Sidebar({
 export function SidebarInset({ className, ...props }: ComponentProps<"main">) {
   return (
     <main
-      className={cn("flex min-w-0 flex-1 flex-col overflow-auto", className)}
+      className={cn(
+        "flex min-w-0 flex-1 flex-col overflow-auto bg-background",
+        "peer-data-[variant=inset]/sidebar:m-2 peer-data-[variant=inset]/sidebar:rounded-xl peer-data-[variant=inset]/sidebar:border peer-data-[variant=inset]/sidebar:shadow-sm",
+        "peer-data-[variant=inset]/sidebar:peer-data-[side=start]/sidebar:ms-0 peer-data-[variant=inset]/sidebar:peer-data-[side=end]/sidebar:me-0",
+        className,
+      )}
       data-slot="sidebar-inset"
       {...props}
     />
@@ -415,5 +436,85 @@ export function SidebarMenuSubButton({
       {...(isActive ? { "aria-current": "page" as const } : {})}
       {...props}
     />
+  );
+}
+
+/** Thin strip on the sidebar edge: click to toggle. */
+export function SidebarRail({
+  className,
+  "aria-label": ariaLabel = "Toggle sidebar",
+  ...props
+}: ComponentProps<"button">) {
+  const { toggle } = useSidebar();
+  return (
+    <button
+      aria-label={ariaLabel}
+      className={cn(
+        "absolute inset-y-0 end-0 z-10 hidden w-2 cursor-pointer outline-none transition-colors hover:bg-sidebar-border focus-visible:bg-sidebar-ring sm:block group-data-[side=end]/sidebar:start-0 group-data-[side=end]/sidebar:end-auto",
+        className,
+      )}
+      data-slot="sidebar-rail"
+      onClick={toggle}
+      tabIndex={-1}
+      type="button"
+      {...props}
+    />
+  );
+}
+
+/** Search or filter field styled for the sidebar. Hidden while collapsed. */
+export function SidebarInput({
+  className,
+  ...props
+}: ComponentProps<typeof Input>) {
+  return (
+    <Input
+      className={cn(
+        "h-8 w-full bg-background shadow-none group-data-[collapsible=icon]/sidebar:hidden",
+        className,
+      )}
+      data-slot="sidebar-input"
+      {...props}
+    />
+  );
+}
+
+/** Icon button at the end of a row (e.g. "more"). `showOnHover` reveals it on hover or focus. */
+export function SidebarMenuAction({
+  className,
+  showOnHover = false,
+  ...props
+}: ComponentProps<"button"> & { showOnHover?: boolean }) {
+  return (
+    <button
+      className={cn(
+        "absolute end-1 top-1.5 flex aspect-square w-5 cursor-pointer items-center justify-center rounded-md text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+        showOnHover &&
+          "opacity-0 focus-visible:opacity-100 group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100",
+        className,
+      )}
+      data-slot="sidebar-menu-action"
+      type="button"
+      {...props}
+    />
+  );
+}
+
+/** Placeholder row while the menu loads. */
+export function SidebarMenuSkeleton({
+  className,
+  showIcon = false,
+  ...props
+}: ComponentProps<"div"> & { showIcon?: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
+      data-slot="sidebar-menu-skeleton"
+      {...props}
+    >
+      {showIcon && <Skeleton className="size-4 rounded-md" />}
+      <Skeleton className="h-4 flex-1" />
+    </div>
   );
 }
